@@ -28,8 +28,7 @@ export function pluginLanguageBadge() {
           content: attr(data-language);
           font-family: var(
             --ec-codeFontFml,
-            "JetBrains Mono Variable",
-            "JetBrains Mono",
+            "Helix Mono",
             ui-monospace,
             SFMono-Regular,
             Menlo,

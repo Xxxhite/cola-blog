@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Fontmin from "fontmin";
-import { ROOT_DIR } from "./utils.js";
+import { ROOT_DIR, readFilesRecursively } from "./utils.js";
 import { getFontConfigs } from "./config-parser.js";
 import { collectText, getAsciiCharset } from "./text-collector.js";
 
@@ -30,9 +30,7 @@ export async function compressFonts() {
 		}
 
 		const distFontDir = path.join(distDir, "assets/font");
-		if (!fs.existsSync(distFontDir)) {
-			fs.mkdirSync(distFontDir, { recursive: true });
-		}
+		const publicFontDir = path.join(ROOT_DIR, "public/assets/font");
 
 		const cjkText = await collectText();
 		const asciiText = getAsciiCharset();
@@ -49,11 +47,7 @@ export async function compressFonts() {
 				fontConfig.type === "asciiFont" ? asciiText : cjkText;
 
 			for (const fontFile of fontConfig.files) {
-				const fontSrc = path.join(
-					ROOT_DIR,
-					"public/assets/font",
-					fontFile,
-				);
+				const fontSrc = path.join(publicFontDir, fontFile);
 				const ext = path.extname(fontFile).toLowerCase();
 				const baseName = path.basename(fontFile, ext);
 
@@ -66,12 +60,15 @@ export async function compressFonts() {
 
 				const originalSize = fs.statSync(fontSrc).size;
 				totalOriginalSize += originalSize;
+				const distFontPath = path.join(distFontDir, fontFile);
+				const fontOutputDir = path.dirname(distFontPath);
+				fs.mkdirSync(fontOutputDir, { recursive: true });
 
 				if (ext === ".woff2" || ext === ".woff") {
 					console.log(
 						`⚠ Skipping ${fontFile} (already web-optimized format)`,
 					);
-					fs.copyFileSync(fontSrc, path.join(distFontDir, fontFile));
+					fs.copyFileSync(fontSrc, distFontPath);
 					totalCompressedSize += originalSize;
 				} else if (ext === ".ttf" || ext === ".otf") {
 					console.log(`Compressing ${fontFile}...`);
@@ -90,7 +87,7 @@ export async function compressFonts() {
 								deflate: true,
 							}),
 						)
-						.dest(distFontDir);
+						.dest(fontOutputDir);
 
 					await new Promise((resolve, reject) => {
 						fontmin.run((err, files) => {
@@ -100,7 +97,7 @@ export async function compressFonts() {
 					});
 
 					const compressedFile = path.join(
-						distFontDir,
+						fontOutputDir,
 						`${baseName}.woff2`,
 					);
 
@@ -129,15 +126,14 @@ export async function compressFonts() {
 			console.log("\n❌ Font compression encountered errors!");
 			console.log(`${errors.length} errors, please fix and retry.\n`);
 
-			const fontDir = path.join(ROOT_DIR, "public/assets/font");
-			if (fs.existsSync(fontDir)) {
-				const actualFiles = fs
-					.readdirSync(fontDir)
+			if (fs.existsSync(publicFontDir)) {
+				const actualFiles = readFilesRecursively(publicFontDir)
 					.filter((f) =>
 						[".ttf", ".otf", ".woff", ".woff2"].includes(
 							path.extname(f).toLowerCase(),
 						),
-					);
+					)
+					.map((f) => path.relative(publicFontDir, f));
 				if (actualFiles.length > 0) {
 					console.log("Available font files:");
 					for (const f of actualFiles) console.log(`  - ${f}`);

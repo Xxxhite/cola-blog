@@ -50,7 +50,7 @@
 /*Lora*/
 @font-face {
     font-family: "Lora";
-    src: url("/assets/font/Lora-Regular.ttf") format("truetype");
+    src: url("/assets/font/lora/Lora-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -58,7 +58,7 @@
 
 @font-face {
     font-family: "Lora";
-    src: url("/assets/font/Lora-Italic.ttf") format("truetype");
+    src: url("/assets/font/lora/Lora-Italic.ttf") format("truetype");
     font-weight: normal;
     font-style: italic;
     font-display: swap;
@@ -66,7 +66,7 @@
 
 @font-face {
     font-family: "Lora";
-    src: url("/assets/font/Lora-Bold.ttf") format("truetype");
+    src: url("/assets/font/lora/Lora-Bold.ttf") format("truetype");
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -74,7 +74,7 @@
 
 @font-face {
     font-family: "Lora";
-    src: url("/assets/font/Lora-BoldItalic.ttf") format("truetype");
+    src: url("/assets/font/lora/Lora-BoldItalic.ttf") format("truetype");
     font-weight: bold;
     font-style: italic;
     font-display: swap;
@@ -84,7 +84,7 @@
 /*Noto Serif SC*/
 @font-face {
     font-family: "Noto Serif SC";
-    src: url("/assets/font/NotoSerifSC-Regular.ttf") format("truetype");
+    src: url("/assets/font/noto-serif-sc/NotoSerifSC-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -92,7 +92,7 @@
 
 @font-face {
     font-family: "Noto Serif SC";
-    src: url("/assets/font/NotoSerifSC-Bold.ttf") format("truetype");
+    src: url("/assets/font/noto-serif-sc/NotoSerifSC-Bold.ttf") format("truetype");
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -102,7 +102,7 @@
 /*Shippori Mincho*/
 @font-face {
     font-family: "Shippori Mincho";
-    src: url("/assets/font/ShipporiMincho-Regular.ttf") format("truetype");
+    src: url("/assets/font/shippori-mincho/ShipporiMincho-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -110,7 +110,7 @@
 
 @font-face {
     font-family: "Shippori Mincho";
-    src: url("/assets/font/ShipporiMincho-Bold.ttf") format("truetype");
+    src: url("/assets/font/shippori-mincho/ShipporiMincho-Bold.ttf") format("truetype");
     font-weight: bold;
     font-style: normal;
     font-display: swap;

@@ -19,7 +19,7 @@
   --radius-sm: 6px;
   --transition: .2s cubic-bezier(.4,0,.2,1);
   --font: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'Helix Mono', monospace;
   --toolbar-h: 52px;
 }
 

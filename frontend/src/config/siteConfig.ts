@@ -202,6 +202,7 @@ export const siteConfig: SiteConfig = {
 	// 字体配置
 	font: {
 		// 注意：自定义字体需要在 src/styles/main.css 中引入字体文件
+		// localFonts 使用相对于 public/assets/font 的路径
 		// 注意：字体子集优化功能目前仅支持 TTF 格式字体,开启后需要在生产环境才能看到效果,在Dev环境下显示的是浏览器默认字体!
 		asciiFont: {
 			// 英文字体 - 优先级最高
@@ -209,10 +210,10 @@ export const siteConfig: SiteConfig = {
 			fontFamily: "Lora",
 			fontWeight: "400",
 			localFonts: [
-                "Lora-Regular.ttf",
-                "Lora-Italic.ttf",
-                "Lora-Bold.ttf",
-                "Lora-BoldItalic.ttf",
+                "lora/Lora-Regular.ttf",
+                "lora/Lora-Italic.ttf",
+                "lora/Lora-Bold.ttf",
+                "lora/Lora-BoldItalic.ttf",
 			],
 			enableCompress: true, // 启用字体子集优化，减少字体文件大小
 		},
@@ -221,10 +222,10 @@ export const siteConfig: SiteConfig = {
 			fontFamily: "Shippori Mincho, Noto Serif SC",
 			fontWeight: "500",
 			localFonts: [
-                "ShipporiMincho-Regular.ttf",
-                "ShipporiMincho-Bold.ttf",
-                "NotoSerifSC-Regular.ttf",
-                "NotoSerifSC-Bold.ttf",
+                "shippori-mincho/ShipporiMincho-Regular.ttf",
+                "shippori-mincho/ShipporiMincho-Bold.ttf",
+                "noto-serif-sc/NotoSerifSC-Regular.ttf",
+                "noto-serif-sc/NotoSerifSC-Bold.ttf",
 			],
 			enableCompress: true, // 启用字体子集优化，减少字体文件大小
 		},

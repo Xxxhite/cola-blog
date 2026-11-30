@@ -81,7 +81,7 @@ Get started quickly with our comprehensive documentation. Whether you're customi
 - [x] Customizable theme colors and dynamic banner carousel
 - [x] Fullscreen background images with carousel, opacity, and blur effects
 - [x] Fully responsive design for all devices
-- [x] Beautiful typography with JetBrains Mono font
+- [x] Beautiful typography with Helix Mono font
 
 ### 🔍 Content & Search
 
