@@ -147,9 +147,9 @@ function renderMomentCard(
 		const imgs = moment.images
 			.map(
 				(img, i) => `
-				<div class="relative rounded-lg overflow-hidden ${imageCount === 1 ? 'aspect-[4/3]' : 'aspect-square'} cursor-pointer">
-					<a href="javascript:void(0)" data-src="${escapeHtml(img)}" data-fancybox="diary-${index}-${i}" class="block w-full h-full">
-						<img src="${escapeHtml(img)}" alt="diary moment image" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" decoding="async" />
+				<div class="diary-image relative rounded-lg overflow-hidden cursor-pointer">
+					<a href="javascript:void(0)" data-src="${escapeHtml(img)}" data-fancybox="diary-${index}-${i}" class="block w-full">
+						<img src="${escapeHtml(img)}" alt="diary moment image" class="transition-transform duration-300 hover:scale-105" loading="lazy" decoding="async" />
 					</a>
 				</div>`,
 			)

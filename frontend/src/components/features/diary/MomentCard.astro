@@ -40,22 +40,17 @@ const relativeTime = formatRelativeTime(
 					]}
 				>
 					{moment.images.map((image, imgIndex) => (
-						<div
-							class:list={[
-								"relative rounded-lg overflow-hidden cursor-pointer",
-								moment.images!.length === 1 ? "aspect-[4/3]" : "aspect-square"
-							]}
-						>
+						<div class="diary-image relative rounded-lg overflow-hidden cursor-pointer">
 							<a
 								href="javascript:void(0)"
 								data-src={image}
 								data-fancybox={`diary-${index}-${imgIndex}`}
-								class="block w-full h-full"
+								class="block w-full"
 							>
 								<img
 									src={image}
 									alt="diary moment image"
-									class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+									class="transition-transform duration-300 hover:scale-105"
 									loading="lazy"
 									decoding="async"
 								/>
@@ -180,6 +175,19 @@ const relativeTime = formatRelativeTime(
 	}
 	.moment-card:nth-child(12) {
 		animation-delay: 0.36s;
+	}
+
+	.diary-image {
+		align-self: start;
+		container-type: inline-size;
+	}
+
+	.diary-image img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 75cqw;
+		object-fit: cover;
 	}
 
 	/* 1 image: large, max-width constrained */
