@@ -22,7 +22,7 @@ export const profileConfig: ProfileConfig = {
         },
         {
             name: "X",
-            url: "https://x.com/cola_aaaaaaaaa",
+            url: "https://x.com/Xxxhite",
             icon: "fa7-brands:x-twitter",
         },
         {
