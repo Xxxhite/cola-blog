@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 
 import { siteConfig } from "../../../config";
+import { getDiaryList } from "../../../data/diary";
 import I18nKey from "../../../i18n/i18nKey";
 import { i18n } from "../../../i18n/translation";
 import {
@@ -9,6 +10,7 @@ import {
 	getSortedPosts,
 	getTagList,
 } from "../../../utils/content-utils";
+import { parseDateWithSiteTimezone } from "../../../utils/date-utils";
 import WidgetLayout from "../common/WidgetLayout.astro";
 
 interface Props {
@@ -61,16 +63,20 @@ function formatNumber(num: number): string {
 	return num.toLocaleString();
 }
 
-// 获取最新文章日期（忽略置顶状态，只按发布日期排序）
-const latestPost = posts.reduce((latest, post) => {
-	if (!latest) {
-		return post;
+// 在文章发布、文章更新和日记发布的日期中取最近一次活动。
+const activityDates = [
+	...posts.flatMap(({ data }) => [data.published, data.updated]),
+	...getDiaryList().map(({ date }) => parseDateWithSiteTimezone(date)),
+];
+let latestActivityTime = -Infinity;
+for (const date of activityDates) {
+	const time = date?.getTime();
+	if (time !== undefined && time > latestActivityTime) {
+		latestActivityTime = time;
 	}
-	return post.data.published > latest.data.published ? post : latest;
-}, posts[0]);
-
-const lastPostDate = latestPost
-	? latestPost.data.published.toISOString()
+}
+const lastActivityDate = Number.isFinite(latestActivityTime)
+	? new Date(latestActivityTime).toISOString()
 	: null;
 
 const stats = [
@@ -153,7 +159,7 @@ const stats = [
 	</div>
 </WidgetLayout>
 
-<script is:inline define:vars={{ siteStartDate, lastPostDate }}>
+<script is:inline define:vars={{ siteStartDate, lastActivityDate }}>
 	function updateDynamicStats() {
 		const today = new Date();
 
@@ -172,13 +178,13 @@ const stats = [
 		}
 
 		// 更新最后活动时间
-		if (lastPostDate) {
-			const lastPost = new Date(lastPostDate);
-			const timeSinceLastPost = Math.abs(
-				today.getTime() - lastPost.getTime(),
+		if (lastActivityDate) {
+			const lastActivity = new Date(lastActivityDate);
+			const timeSinceLastActivity = Math.abs(
+				today.getTime() - lastActivity.getTime(),
 			);
 			const daysSinceLastUpdate = Math.floor(
-				timeSinceLastPost / (1000 * 60 * 60 * 24),
+				timeSinceLastActivity / (1000 * 60 * 60 * 24),
 			);
 
 			const lastUpdateElements = document.querySelectorAll(
