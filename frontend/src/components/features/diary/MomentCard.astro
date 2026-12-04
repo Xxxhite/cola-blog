@@ -30,15 +30,7 @@ const relativeTime = formatRelativeTime(
 		<!-- Images -->
 		{
 			moment.images && moment.images.length > 0 && (
-				<div
-					class:list={[
-						"diary-images grid gap-2 mb-3",
-						moment.images.length === 1 && "diary-images-single",
-						moment.images.length === 2 && "diary-images-double",
-						moment.images.length === 3 && "diary-images-triple",
-						moment.images.length >= 4 && "diary-images-grid",
-					]}
-				>
+				<diary-gallery class="mb-3">
 					{moment.images.map((image, imgIndex) => (
 						<div class="diary-image relative rounded-lg overflow-hidden cursor-pointer">
 							<a
@@ -57,7 +49,7 @@ const relativeTime = formatRelativeTime(
 							</a>
 						</div>
 					))}
-				</div>
+				</diary-gallery>
 			)
 		}
 
@@ -190,55 +182,49 @@ const relativeTime = formatRelativeTime(
 		object-fit: cover;
 	}
 
-	/* 1 image: large, max-width constrained */
-	.diary-images-single {
-		grid-template-columns: 1fr;
+	diary-gallery {
+		--diary-image-gap: 0.5rem;
+		--diary-image-ratio: calc(4 / 3);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--diary-image-gap);
+		max-width: 500px;
+	}
+
+	diary-gallery:has(> :only-child) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	diary-gallery:has(> .diary-image:only-child) {
 		max-width: 400px;
 	}
 
-	/* 2 images: two columns, medium size */
-	.diary-images-double {
-		grid-template-columns: repeat(2, 1fr);
-		max-width: 500px;
+	.diary-image-row {
+		display: flex;
+		grid-column: 1 / -1;
+		gap: var(--diary-image-gap);
 	}
 
-	/* 3 images: first large + two small */
-	.diary-images-triple {
-		grid-template-columns: repeat(2, 1fr);
-		max-width: 500px;
-	}
-	.diary-images-triple > :first-child {
-		grid-row: span 2;
+	.diary-image-row > .diary-image {
+		flex: var(--diary-image-ratio) 1 0px;
+		min-width: 0;
 	}
 
-	/* 4+ images: auto-fit grid with max-width */
-	.diary-images-grid {
-		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-		max-width: 600px;
+	.diary-image-row img {
+		aspect-ratio: var(--diary-image-ratio);
+		max-height: none;
+	}
+
+	.diary-image-row:not(:first-child):last-child:has(> :only-child) {
+		width: calc((100% - var(--diary-image-gap)) / 2);
 	}
 
 	@media (min-width: 768px) {
-		.diary-images-single {
+		diary-gallery {
+			max-width: 560px;
+		}
+		diary-gallery:has(> .diary-image:only-child) {
 			max-width: 500px;
-		}
-		.diary-images-double {
-			max-width: 560px;
-		}
-		.diary-images-triple {
-			max-width: 560px;
-		}
-		.diary-images-grid {
-			grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-			max-width: 700px;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.diary-images-triple {
-			grid-template-columns: repeat(2, 1fr);
-		}
-		.diary-images-triple > :first-child {
-			grid-row: span 1;
 		}
 	}
 </style>

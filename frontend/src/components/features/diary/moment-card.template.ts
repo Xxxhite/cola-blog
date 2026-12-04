@@ -98,19 +98,6 @@ export function formatRelativeTime(
 
 // --- 单张卡片 HTML 生成 ---
 
-function getImageLayoutClass(count: number): string {
-	if (count === 1) {
-		return "diary-images-single";
-	}
-	if (count === 2) {
-		return "diary-images-double";
-	}
-	if (count === 3) {
-		return "diary-images-triple";
-	}
-	return "diary-images-grid";
-}
-
 function escapeHtml(text: string): string {
 	const map: Record<string, string> = {
 		"&": "&amp;",
@@ -142,8 +129,6 @@ function renderMomentCard(
 
 	let imagesHtml = "";
 	if (moment.images && moment.images.length > 0) {
-		const imageCount = moment.images.length;
-		const layoutClass = getImageLayoutClass(imageCount);
 		const imgs = moment.images
 			.map(
 				(img, i) => `
@@ -154,7 +139,7 @@ function renderMomentCard(
 				</div>`,
 			)
 			.join("");
-		imagesHtml = `<div class="diary-images grid gap-2 mb-3 ${layoutClass}">${imgs}</div>`;
+		imagesHtml = `<diary-gallery class="mb-3">${imgs}</diary-gallery>`;
 	}
 
 	let tagsHtml = "";

@@ -43,6 +43,7 @@ const subtitle = i18n(I18nKey.diarySubtitle);
 
 <MainGridLayout title={title} description={subtitle}>
 	<script>
+		import "../components/features/diary/diary-gallery";
 		import("../scripts/right-sidebar-layout.js");
 		import { loadIconify } from "../utils/icon-loader";
 
@@ -225,13 +226,6 @@ const subtitle = i18n(I18nKey.diarySubtitle);
 						});
 					}
 
-					function getImageLayoutClass(count) {
-						if (count === 1) {return "diary-images-single";}
-						if (count === 2) {return "diary-images-double";}
-						if (count === 3) {return "diary-images-triple";}
-						return "diary-images-grid";
-					}
-
 					function renderMomentCards(moments) {
 						return moments
 							.map(function (moment, index) {
@@ -240,7 +234,6 @@ const subtitle = i18n(I18nKey.diarySubtitle);
 
 								let imagesHtml = "";
 								if (moment.images && moment.images.length > 0) {
-									const layoutClass = getImageLayoutClass(moment.images.length);
 									const imgs = moment.images
 						.map(function (img, i) {
 							return (
@@ -260,11 +253,9 @@ const subtitle = i18n(I18nKey.diarySubtitle);
 						})
 						.join("");
 									imagesHtml =
-										'<div class="diary-images grid gap-2 mb-3 ' +
-										layoutClass +
-										'">' +
+										'<diary-gallery class="mb-3">' +
 										imgs +
-										"</div>";
+										"</diary-gallery>";
 								}
 
 								let tagsHtml = "";
