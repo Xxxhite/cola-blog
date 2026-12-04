@@ -9,7 +9,7 @@ const PLAYLIST: Omit<Song, "id">[] = [
         title: "恋人",
         artist: "三理Mit3uri",
         cover: "assets/music/cover/三理Mit3uri - 恋人.webp",
-        url: "assets/music/url/三理Mit3uri - 恋人.mp3",
+        url: "assets/music/url/三理Mit3uri - 恋人.m4a",
         duration: 0,
     },
     {
