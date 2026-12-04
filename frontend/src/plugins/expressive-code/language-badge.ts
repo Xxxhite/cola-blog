@@ -28,7 +28,7 @@ export function pluginLanguageBadge() {
           content: attr(data-language);
           font-family: var(
             --ec-codeFontFml,
-            "Helix Mono",
+            "Xxxhite Mono 2 NF",
             ui-monospace,
             SFMono-Regular,
             Menlo,
